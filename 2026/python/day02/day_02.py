@@ -16,7 +16,8 @@ waypoints["b"] = 4
 waypoints["v"] = 5
 
 cnt = Counter(path)
-print(cnt['r'])
+sorted = "".join(["r" * cnt['r'],"v" * cnt['v'], "b" * cnt['b'],"g" * cnt['g'],"y" * cnt['y'],"o" * cnt['o']])
+print(sorted)
 
 mapped = [waypoints[character] for character in path]
 
