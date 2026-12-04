@@ -351,3 +351,6 @@ MigrationBackup/
 
 # vscode config folder
 .vscode/
+
+# intellij
+.idea/
