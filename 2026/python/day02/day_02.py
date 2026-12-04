@@ -1,9 +1,9 @@
 import os
-from functools import reduce
+from collections import Counter
 
 path = os.path.dirname(os.path.realpath(__file__))
 
-f = open(path + "\\input.txt", "r")
+f = open(path + "/input.txt", "r")
 
 path = f.read()
 
@@ -14,6 +14,9 @@ waypoints["y"] = 2
 waypoints["g"] = 3
 waypoints["b"] = 4
 waypoints["v"] = 5
+
+cnt = Counter(path)
+print(cnt['r'])
 
 mapped = [waypoints[character] for character in path]
 
