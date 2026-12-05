@@ -354,3 +354,8 @@ MigrationBackup/
 
 # intellij
 .idea/
+2025/src/main/resources/input04.txt
+2025/src/main/resources/input05.txt
+2025/src/main/resources/input06.txt
+2025/src/main/resources/input07.txt
+2026/python/day02/input.txt
