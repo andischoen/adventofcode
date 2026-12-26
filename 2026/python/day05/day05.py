@@ -1,4 +1,5 @@
 import os
+import re
 
 path = os.path.dirname(os.path.realpath(__file__))
 
@@ -7,3 +8,73 @@ f = open(path + "/input-example.txt", "r")
 buttons = f.read().split(" ")
 
 print(buttons)
+
+display = "0"
+
+# create combinations
+# run through all combinations an execute operations
+# store result in set
+# sum all numbers in set
+
+operandRegex = re.compile("[0-9]+")
+
+def backspace():
+    global display
+    if len(display) == 1:
+        display = "0"
+    else: 
+        display = display[:len(display)-1]
+
+def octal():
+    ...
+
+def substitute(operation):
+    ...
+
+def divide(operand):
+    ...
+
+def multiply(operand):
+    ...
+
+def append(operand):
+    global display
+    if display == "0":
+        display = str(operand)
+    else: 
+        display += str(operand)
+
+def getOperand(operation):
+    match = operandRegex.search(operation)
+    return int(match[0])
+
+
+def operate(operation): 
+    if "bksp" in operation:
+        backspace()
+    elif "oct" in operation:
+        octal()
+    elif "->" in operation:
+        substitute(operation)
+    elif "/" in operation:
+        operand = getOperand(operation)
+        divide(operand)
+    elif "*" in operation:
+        operand = getOperand(operation)
+        multiply(operand)
+    else:
+        operand = getOperand(operation)
+        append(operand)
+
+# tests
+operate("[8]")
+print("append 8 " + display)
+
+operate("[8]")
+print("append 8 " + display)
+
+operate("[bksp]")
+print("backspace " + display)
+
+operate("[bksp]")
+print("backspace " + display)
