@@ -36,7 +36,6 @@ def getMinimalInstructionLength(barcode):
             return i
     return 0
 
-getMinimalInstructionLength("r???oooy")
 
 total = 0
 for barcode in barcodes:
@@ -45,4 +44,10 @@ for barcode in barcodes:
         print("bad barcode " + barcode)
     total += size
 
-print(total)
+print("part 1: " + str(total))
+
+part2Barcode = "".join(barcodes)
+# print(part2Barcode)
+total = getMinimalInstructionLength(part2Barcode)
+
+print("part 2: " + str(total))
