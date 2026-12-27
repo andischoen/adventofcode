@@ -1,5 +1,6 @@
 import os
 import re
+import itertools
 
 path = os.path.dirname(os.path.realpath(__file__))
 
@@ -56,6 +57,11 @@ def getOperand(operation):
 
 
 def operate(operation): 
+    # next 2 lines for part 2
+    global display
+    tempDisplay = display
+    #
+
     if "bksp" in operation:
         backspace()
     elif "oct" in operation:
@@ -71,6 +77,11 @@ def operate(operation):
     else:
         operand = getOperand(operation)
         append(operand)
+    
+    # next 2 lines for part 2   
+    if len(display) > 4:
+        display = tempDisplay
+    # 
 
 # tests
 operate("[8]")
@@ -101,3 +112,37 @@ print("divide by 2 (expected 79): " + display)
 
 operate("[*2]")
 print("multiply by 2 (expected 158): " + display)
+
+numbers = set()
+twoButtons = itertools.product(buttons, repeat=2)
+threeButtons = itertools.product(buttons, repeat=3)
+
+for b in buttons:
+    display = "0"
+    operate(b)
+    numbers.add(display)
+
+for twos in twoButtons:
+    display = "0"
+    for b in twos:
+        operate(b)
+    numbers.add(display)
+
+for threes in threeButtons:
+    display = "0"
+    for b in threes:
+        operate(b)
+    numbers.add(display)
+
+realNumbers = [int(x) for x in numbers]
+print("result: " + str(sum(realNumbers)))
+
+fourButtons = itertools.product(buttons, repeat=4)
+for fours in fourButtons:
+    display = "0"
+    for b in fours:
+        operate(b)
+    numbers.add(display)
+
+realNumbers = [int(x) for x in numbers]
+print("result (part 2): " + str(sum(realNumbers)))
