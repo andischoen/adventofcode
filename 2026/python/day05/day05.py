@@ -27,19 +27,21 @@ def backspace():
         display = display[:len(display)-1]
 
 def octal():
-  global display
-  display = oct(int(display))[2:]
+    global display
+    display = oct(int(display))[2:]
 
 def substitute(operation):
-  global display
-  match = substituteRegex.search(operation)
-  display.replace(match[1],match[2])
+    global display
+    match = substituteRegex.search(operation)
+    display = display.replace(match[1],match[2])
 
 def divide(operand):
-    ...
+    global display
+    display = str(int(display)//operand)
 
 def multiply(operand):
-    ...
+    global display
+    display = str(int(display)*operand)
 
 def append(operand):
     global display
@@ -92,4 +94,10 @@ print("octal " + display)
 
 operate("[8]")
 operate("[0->5]")
-print("subs 0 with 5 expected 158 " + display)
+print("subs 0 with 5 (expected 158): " + display)
+
+operate("[/2]")
+print("divide by 2 (expected 79): " + display)
+
+operate("[*2]")
+print("multiply by 2 (expected 158): " + display)
