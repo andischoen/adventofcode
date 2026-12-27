@@ -17,6 +17,7 @@ display = "0"
 # sum all numbers in set
 
 operandRegex = re.compile("[0-9]+")
+substituteRegex = re.compile(r"\[([0-9]+)->([0-9]+)\]")
 
 def backspace():
     global display
@@ -26,10 +27,13 @@ def backspace():
         display = display[:len(display)-1]
 
 def octal():
-    ...
+  global display
+  display = oct(int(display))[2:]
 
 def substitute(operation):
-    ...
+  global display
+  match = substituteRegex.search(operation)
+  display.replace(match[1],match[2])
 
 def divide(operand):
     ...
@@ -78,3 +82,14 @@ print("backspace " + display)
 
 operate("[bksp]")
 print("backspace " + display)
+
+operate("[oct]")
+print("octal " + display)
+
+display = "8"
+operate("[oct]")
+print("octal " + display)
+
+operate("[8]")
+operate("[0->5]")
+print("subs 0 with 5 expected 158 " + display)
