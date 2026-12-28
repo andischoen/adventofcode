@@ -4,7 +4,7 @@ import itertools
 
 path = os.path.dirname(os.path.realpath(__file__))
 
-f = open(path + "/input-example.txt", "r")
+f = open(path + "/input05.txt", "r")
 
 buttons = f.read().split(" ")
 
@@ -137,12 +137,29 @@ for threes in threeButtons:
 realNumbers = [int(x) for x in numbers]
 print("result: " + str(sum(realNumbers)))
 
-fourButtons = itertools.product(buttons, repeat=4)
-for fours in fourButtons:
-    display = "0"
-    for b in fours:
-        operate(b)
-    numbers.add(display)
+print("============ part 2 ================")
+numbers = set("0")
+newNumbers = set("0")
+nextNumbers = set()
+numbersAdded = True
+# counter for checking with 3 button presses from part 1
+# cnt = 3 
+while numbersAdded:
+    numbersAdded = False
+    # cnt = cnt-1
+    for n in newNumbers:
+        for b in buttons:
+            display = n
+            operate(b)
+            if display not in numbers:
+                numbers.add(display)
+                nextNumbers.add(display)
+    if len(nextNumbers) > 0:
+        numbersAdded = True
+        newNumbers = set(nextNumbers)
+        nextNumbers.clear()
+    # if cnt == 0:
+    #     numbersAdded = False
 
 realNumbers = [int(x) for x in numbers]
-print("result (part 2): " + str(sum(realNumbers)))
+print("result: " + str(sum(realNumbers)))

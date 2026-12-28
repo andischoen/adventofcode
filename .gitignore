@@ -360,3 +360,6 @@ MigrationBackup/
 2025/src/main/resources/input07.txt
 2026/python/day02/input.txt
 2026/python/day03/input.txt
+2025/src/main/resources/input08.txt
+.gitignore
+2026/python/day05/input05.txt
