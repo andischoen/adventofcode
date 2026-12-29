@@ -2,7 +2,7 @@ import os
 
 path = os.path.dirname(os.path.realpath(__file__))
 
-f = open(path + "/input06.txt", "r")
+f = open(path + "/input.txt", "r")
 
 lines = f.read().splitlines()
 
@@ -66,3 +66,5 @@ for i in range(1, sidelength):
 
 for l in square:
     print(l)
+
+print("middle node id: " + square[(sidelength//2)][(sidelength//2)])
