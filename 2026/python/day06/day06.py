@@ -2,7 +2,7 @@ import os
 
 path = os.path.dirname(os.path.realpath(__file__))
 
-f = open(path + "/input.txt", "r")
+f = open(path + "/input06.txt", "r")
 
 lines = f.read().splitlines()
 
@@ -62,9 +62,23 @@ for i in range(1, sidelength):
         nxt = next(x for x in candidates if x not in alreadyPlaced)
         alreadyPlaced.add(nxt)
         square[i][j] = nxt
+        # if nxt == "1" or nxt == "2" or nxt == "3":
+        #     print(nxt + ": (x, y): (" + str(j) + "," + str(i) + ")")
 
-
-for l in square:
-    print(l)
+print("side: " + str(sidelength))
+# don't print the large matrix
+# for l in square:
+#     print(l)
 
 print("middle node id: " + square[(sidelength//2)][(sidelength//2)])
+
+# rotate 2 times - this seems a bit arbitrary and does not work all the time - I suppose the sets are not always sorted the same way.
+square = list(zip(*square[::-1]))
+square = list(zip(*square[::-1]))
+
+for y in range(0, sidelength):
+    for x in range(0, sidelength):
+        if square[y][x] == "1" or square[y][x] == "2" or square[y][x] == "3":
+            print(square[y][x] + ": (x+20, y+26): (" + str(x+20) + "," + str(y+26) + ") - (x, y): (" + str(x) + "," + str(y) + ")")
+        if square[y][x] == "2026":
+            print(square[y][x] + ": (x+20, y+26): (" + str(x+20) + "," + str(y+26) + ")")
