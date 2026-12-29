@@ -2,7 +2,7 @@ import os
 
 path = os.path.dirname(os.path.realpath(__file__))
 
-f = open(path + "/input-example.txt", "r")
+f = open(path + "/input06.txt", "r")
 
 lines = f.read().splitlines()
 
@@ -29,6 +29,7 @@ square = [[start]]
 sides = list(connections[start])
 nxt = sides[0]
 alreadyPlaced = set()
+alreadyPlaced.add(start)
 
 # right
 while len(connections[nxt]) > 2: #7 5
